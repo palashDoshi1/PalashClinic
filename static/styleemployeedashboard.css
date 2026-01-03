@@ -1,0 +1,65 @@
+body {
+    background-color: crimson;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: crimson;
+    padding: 10px;
+    display: flex;
+    justify-content: flex-end; /* Align links to the right */
+}
+
+.navbar-links {
+    list-style-type: none;
+    padding: 0;
+}
+
+.navbar-links li {
+    display: inline;
+    margin-right: 20px;
+}
+
+.navbar-links li a {
+    color: white;
+    text-decoration: none;
+}
+
+.navbar-links li a:hover {
+    text-decoration: underline;
+}
+
+.dashboard-container {
+    width: 80%;
+    margin: 50px auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.dashboard-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.date-time-box,
+.patient-count-box {
+    background-color: white;
+    color: crimson;
+    border-radius: 3px;
+    font-size: 1.4em;
+    flex: 1; /* Equal width */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.date-time-box {
+    margin-right: 11px; /* Adjust spacing between boxes */
+}

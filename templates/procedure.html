@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="/static/writing.js"></script>
+    <title>PALASH CLINIC | Procedure</title>
+    <script src="/static/writing.js"></script>
+    <link rel="icon" image="x-icon" href="/static/logo-removebg-preview.png" />
+
+    <link rel="stylesheet" type="text/css" href="/static/styleprocedure.css" />
+    <script src="/static/writingprocedure.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+
+    <script src="writing.js"></script>
+
+    <header class="header">
+
+        <script src="writing.js"></script>
+
+
+
+        <a href="/" class="logo"><img src="/static/logo-removebg-preview.png" alt="logo" height="40px" width="40px"> PALASH CLINIC</a>
+
+        <nav class="navbar">
+            <a href="/">Home</a>
+            <a href="/procedure">Procedure/Treatments</a>
+            <a href="/gallery">Gallery</a>
+            <a href="/signup">SignUp</a>
+            <a href="/login">LogIn</a>
+
+        </nav>
+
+        <div id="menu-btn" class="fa fa-bars"></div>
+
+
+    </header>
+    <h1>Procedure</h1>
+    <section class="procedure" id="procedure">
+
+        <div id="myBtnContainer">
+          <button class="btn active" onclick="filterSelection('all')"> Show all</button>
+          <button class="btn" onclick="filterSelection('Laser')"> Laser</button>
+          <button class="btn" onclick="filterSelection('medium procedure')"> Medium procedure</button>
+          <button class="btn" onclick="filterSelection('small procedure')"> small procedure</button>
+        </div>
+
+        <!-- Portfolio Gallery Grid -->
+        <div class="row">
+          <div class="column Laser">
+            <div class="content">
+              <img src="/static/Demaxel.jpg" alt="Laser" style="width:35.5%">
+              <h4>DEMAXEL CO2 FRACTIONAL LASER</h4>
+              <p>The CO2 laser remains an efficient, precise and safe system for the dermatologist. Technological advances in CO2 laser construction have meant smaller spot sizes and greater precision for laser surgery, and more flexibility in tip sizes and protocols for fractional CO2 laser treatment.</p>
+            </div>
+          </div>
+          <div class="column Laser">
+            <div class="content">
+              <img src="/static/Laser%20AHR.jpg" alt="Laser AHR" style="width:41.5%">
+              <h4>LASER AHR</h4>
+              <p>LASER AHR is able to treat a wide area of body surface.
+                  AHR takes care of customer comfort with the CONTINUOUS MAX COOLING, the hard chrome-copper tip has a high specific heat and a high absorption capacity of calories due to its high thermal conductivity</p>
+            </div>
+          </div>
+          <div class="column medium procedure">
+            <div class="content">
+              <img src="/static/dermapen.jpg" alt="Dermapen" style="width:100%">
+              <h4>Dermapen</h4>
+              <p>Dermapen is a revolutionary skin needling technology that stimulates collagen production and new skin cell renewal by making thousands of micro-punctures to the skin.</p>
+            </div>
+          </div>
+
+          <div class="column medium procedure">
+            <div class="content">
+              <img src="/static/Micro%20needle.jpg" alt="Micro Needle" style="width:82.5%">
+              <h4>Micro Needle radio Frequency machine</h4>
+              <p>MNRF is a simple, safe, effective, and minimally invasive therapeutic technique. Needles are introduced in the skin with a preselected depth. RF is delivered through these needles to heat the dermis. RF is color blind hence can be used in any skin type safely with excellent results.</p>
+            </div>
+          </div>
+
+          <div class="column medium procedure">
+            <div class="content">
+              <img src="/static/Hifu.jpg" alt="HIFU" style="width:92.5%">
+              <h4>HIFU</h4>
+              <p>High-intensity focused ultrasound (HIFU) is a relatively new cosmetic treatment for skin tightening that some consider a noninvasive and painless replacement for face lifts. It uses ultrasound energy to encourage the production of collagen, which results in firmer skin</p>
+            </div>
+          </div>
+
+          <div class="column small procedure">
+            <div class="content">
+              <img src="/static/magic%20pot.jpg" alt="magic pot" style="width:100%">
+              <h4>Magic Pot</h4>
+              <p>Magicpot is a 2-in-1 system combining the stable multi polar frequency technique together with the vacuum function. It is nonsurgical and designed for safe treatments.</p>
+            </div>
+          </div>
+
+          <div class="column medium procedure">
+            <div class="content">
+              <img src="/static/medifacial.jpg" alt="medifacial" style="width:100%">
+              <h4>Medifacial Oxygeneo</h4>
+              <p>O2 Medi-Facial delivers a highly concentrated stable form of oxygen, which is massaged deeply into your skin to nourish, detoxify and brighten. Infused with a mixture of vitamins and natural botanicals, this indulgent treatment delivers both relaxation and instant glowing results!
+                  Tt’s suitable for all skin types.</p>
+            </div>
+          </div>
+
+          <div class="column small procedure">
+            <div class="content">
+              <img src="/static/Ecleris.jpg" alt="Ecleris" style="width:100%">
+              <h4>ECLERIS</h4>
+              <p>Crystal-Free Minivac Microdermabrasion is the most renowned equipment on diamond-tip Microdermabrasion. Diamonds will gradually refine and reduce dead skin revealing, soft, new skin.
+                  Soft, New and Rejuvenate Skin.</p>
+            </div>
+          </div>
+
+          <div class="column Laser">
+            <div class="content">
+              <img src="/static/excimer.jpg" alt="Excimer" style="width:100%">
+              <h4>EXCIMER</h4>
+              <p>Excimer Laser Therapy is used to treat various skin diseases. Excimer laser is a gentle and painless phototherapy laser shown to be effective in treating these difficult-to-treat conditions..</p>
+            </div>
+          </div>
+        </div>
+
+    </section>
+
+    <script>
+        filterSelection("all")
+        function filterSelection(c) {
+          var x, i;
+          x = document.getElementsByClassName("column");
+          if (c == "all") c = "";
+          for (i = 0; i < x.length; i++) {
+            w3RemoveClass(x[i], "show");
+            if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+          }
+        }
+
+        function w3AddClass(element, name) {
+          var i, arr1, arr2;
+          arr1 = element.className.split(" ");
+          arr2 = name.split(" ");
+          for (i = 0; i < arr2.length; i++) {
+            if (arr1.indexOf(arr2[i]) == -1) {element.className += " " + arr2[i];}
+          }
+        }
+
+        function w3RemoveClass(element, name) {
+          var i, arr1, arr2;
+          arr1 = element.className.split(" ");
+          arr2 = name.split(" ");
+          for (i = 0; i < arr2.length; i++) {
+            while (arr1.indexOf(arr2[i]) > -1) {
+              arr1.splice(arr1.indexOf(arr2[i]), 1);
+            }
+          }
+          element.className = arr1.join(" ");
+        }
+
+
+        // Add active class to the current button (highlight it)
+        var btnContainer = document.getElementById("myBtnContainer");
+        var btns = btnContainer.getElementsByClassName("btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function(){
+            var current = document.getElementsByClassName("active");
+            current[0].className = current[0].className.replace(" active", "");
+            this.className += " active";
+          });
+        }
+    </script>
+
+
+</body>
+</html>

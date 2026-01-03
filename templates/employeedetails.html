@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+    <link rel="icon" image="x-icon" href="/static/logo-removebg-preview.png" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleemployeedetails.css') }}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="/admindashboard">Home</a></li>
+            <li><a href="/viewpatientbookings">Number of Patients</a></li>
+            <li><a href="{{ url_for('employee_details') }}">Employee Details</a></li>
+        </ul>
+    </nav>
+
+    <h2>Employee Details</h2>
+
+    <form action="{{ url_for('add_employee') }}" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required><br>
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" required><br>
+        <label for="salary">Salary:</label>
+        <input type="text" id="salary" name="salary" required><br>
+        <label for="absent_days">No. of Days Absent:</label>
+        <input type="number" id="absent_days" name="absent_days" required><br>
+        <button type="submit">Add Employee</button>
+    </form>
+
+    <h2>Employee List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Salary</th>
+                <th>Absent Days</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee[1] }}</td>
+                <td>{{ employee[3] }}</td>
+                <td>{{ employee[4] }}</td>
+                <td>{{ employee[2] }}</td>
+                <td>{{ employee[5] }}</td>
+                <td class="actions">
+                    <form action="{{ url_for('modify_employee', employee_id=employee[0]) }}" method="POST">
+                        <input type="text" name="name" placeholder="Name" value="{{ employee[1] }}" required>
+                        <input type="email" name="email" placeholder="Email" value="{{ employee[3] }}" required>
+                        <input type="text" name="phone" placeholder="Phone" value="{{ employee[4] }}" required>
+                        <input type="text" name="salary" placeholder="Salary" value="{{ employee[2] }}" required>
+                        <input type="number" name="absent_days" placeholder="Absent Days" value="{{ employee[5] }}" required>
+                        <button type="submit">Modify</button>
+                    </form>
+                    <form action="{{ url_for('delete_employee', employee_id=employee[0]) }}" method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
+                    <form action="{{ url_for('calculate_salary', employee_id=employee[0]) }}" method="POST">
+                        <button type="submit" onclick="return confirm('Are you sure you want to calculate salary?');">Calculate Salary</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="pdf-download">
+        <a href="{{ url_for('generate_pdf') }}" target="_blank">Download PDF</a>
+    </div>
+</body>
+</html>

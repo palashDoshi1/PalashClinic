@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Page</title>
+    <link rel="icon" image="x-icon" href="/static/logo-removebg-preview.png" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylebookingform.css') }}">
+</head>
+<body>
+    <header class="header">
+      <a href="/" class="logo"
+        ><img
+          src="/static/logo-removebg-preview.png"
+          alt="logo"
+          height="40px"
+          width="40px"
+        />PALASH CLINIC</a
+      >
+
+      <nav class="navbar" id="mysidenav">
+        <a href="/">Home</a>
+        <a href="/login">login</a>
+        <a href="/signup">SignUp</a>
+      </nav>
+    </header>
+    <div class="container">
+        <h2>Booking</h2>
+        <form id="bookingForm" action="{{ url_for('booking') }}" method="POST">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Time:</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+            <div class="form-group">
+                <label for="bookingType">Booking Type:</label>
+                <select id="bookingType" name="bookingType" required>
+                    <option value="procedure">Procedure</option>
+                    <option value="consulting">Consulting</option>
+                    <option value="follow-up">Follow Up</option>
+                </select>
+            </div>
+            <button type="submit">Book Now</button>
+        </form>
+
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

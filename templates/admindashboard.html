@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="icon" image="x-icon" href="/static/logo-removebg-preview.png" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleadmindashboard.css') }}">
+</head>
+<body>
+    <header>
+        <a href="/" class="logo"
+        ><img
+          src="/static/logo-removebg-preview.png"
+          alt="logo"
+          height="40px"
+          width="40px"
+          style="background-color: white;"
+        />PALASH CLINIC</a
+        >
+        <nav>
+            <ul>
+                <li><a href="/admindashboard">Home</a></li>
+                <li><a href="/viewpatientbookings">Patient booking appointments</a></li>
+                <li><a href="{{ url_for('employee_details') }}">Employee Details</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Other content goes here -->
+    <div class="dashboard-container">
+        <h2>Welcome to PALASH CLINIC Admin's Dashboard</h2>
+        <div class="dashboard-info">
+            <div class="date-time-box" id="datetime"></div>
+            <div class="patient-count-box" id="patient-count">Number of Patients: Loading...</div> <!-- Placeholder for patient count -->
+        </div>
+    </div>
+
+    <script>
+        // Update time and date every second
+        function updateTimeAndDate() {
+            var currentTime = new Date();
+            var hours = currentTime.getHours();
+            var minutes = currentTime.getMinutes();
+            var seconds = currentTime.getSeconds();
+            var monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+            var month = monthNames[currentTime.getMonth()];
+            var day = currentTime.getDate();
+            var year = currentTime.getFullYear();
+
+            // Format the day with "st", "nd", "rd", or "th"
+            var dayFormatted = day + getDaySuffix(day);
+
+            // Pad single digit minutes and seconds with leading zero
+            minutes = (minutes < 10 ? "0" : "") + minutes;
+            seconds = (seconds < 10 ? "0" : "") + seconds;
+
+            // Display AM/PM format for hours
+            var timeOfDay = (hours < 12) ? "AM" : "PM";
+            hours = (hours > 12) ? hours - 12 : hours;
+            hours = (hours === 0) ? 12 : hours;
+
+            // Update time and date elements
+            document.getElementById('datetime').innerHTML = hours + ":" + minutes + ":" + seconds + " " + timeOfDay + " | " + dayFormatted + " " + month + " " + year;
+
+            // Call updateTimeAndDate function every second
+            setTimeout(updateTimeAndDate, 1000);
+        }
+
+        // Function to get the suffix for the day
+        function getDaySuffix(day) {
+            if (day >= 11 && day <= 13) {
+                return "th";
+            }
+            switch (day % 10) {
+                case 1: return "st";
+                case 2: return "nd";
+                case 3: return "rd";
+                default: return "th";
+            }
+        }
+
+        // Function to update patient count using AJAX
+        function updatePatientCount() {
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === XMLHttpRequest.DONE) {
+                    if (xhr.status === 200) {
+                        document.getElementById('patient-count').textContent = "Number of Patients: " + xhr.responseText;
+                    } else {
+                        console.error('Error fetching patient count');
+                    }
+                }
+            };
+            xhr.open('GET', '/get_patient_count', true);
+            xhr.send();
+        }
+
+        // Call updateTimeAndDate function to start updating time and date
+        updateTimeAndDate();
+
+        // Call updatePatientCount function to update patient count
+        updatePatientCount();
+    </script>
+</body>
+</html>

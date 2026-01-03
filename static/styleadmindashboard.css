@@ -1,0 +1,106 @@
+:root {
+  --crimson: crimson;
+  --black: #444;
+  --light-color: #777;
+  --box-shadow: 0.5rem 0.5rem 0 rgba(17, 20, 20, 0.2);
+  --text-shadow: 0.4rem 0.4rem 0 rgba(0, 0, 0, 0.2);
+  --border: 0.2rem solid var(--crimson);
+}
+
+
+header {
+    background-color: crimson;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header .logo {
+  font-size: 2.5rem;
+  color: white;
+}
+
+.header .logo img {
+  color: white;
+}
+
+.logo img {
+    height: 50px;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-container {
+    margin: 20px;
+}
+
+.info-box {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 50px;
+}
+
+.box {
+    background-color: crimson;
+    color: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    flex: 1;
+}
+
+.box h3 {
+    margin-top: 0;
+}
+
+
+
+.dashboard-container {
+    width: 80%;
+    margin: 50px auto;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.dashboard-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.date-time-box,
+.patient-count-box {
+    background-color: white;
+    color: crimson;
+    border-radius: 3px;
+    font-size: 1.4em;
+    flex: 1; /* Equal width */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.date-time-box {
+    margin-right: 11px; /* Adjust spacing between boxes */
+}
+

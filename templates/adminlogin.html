@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="icon" image="x-icon" href="/static/logo-removebg-preview.png" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleadminlogin.css') }}">
+</head>
+<body>
+    <header class="header">
+      <a href="/" class="logo"
+        ><img
+          src="/static/logo-removebg-preview.png"
+          alt="logo"
+          height="40px"
+          width="40px"
+        />PALASH CLINIC</a
+      >
+
+      <nav class="navbar" id="mysidenav">
+        <a href="/">Home</a>
+        <a href="/login">login</a>
+        <a href="/signup">SignUp</a>
+      </nav>
+    </header>
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        <form action="/authenticate" method="POST">
+            <div class="input-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="input-group">
+                <label for="security_code">Security Code:</label>
+                <input type="password" id="security_code" name="security_code" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+</html>

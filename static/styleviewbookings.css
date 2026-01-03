@@ -1,0 +1,77 @@
+:root {
+  --crimson: crimson;
+  --black: #444;
+  --light-color: #777;
+  --box-shadow: 0.5rem 0.5rem 0 rgba(17, 20, 20, 0.2);
+  --text-shadow: 0.4rem 0.4rem 0 rgba(0, 0, 0, 0.2);
+  --border: 0.2rem solid var(--crimson);
+}
+
+.header .logo {
+  font-size: 2.5rem;
+  color: var(--light-color);
+}
+
+.header .logo img {
+  color: var(--crimson);
+}
+
+/* Apply white background color to the body */
+body {
+    background-color: white;
+    color: crimson; /* Set text color to crimson */
+    font-family: Arial, sans-serif; /* Set font family */
+}
+
+/* Style the table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+/* Style table headers */
+th {
+    background-color: crimson;
+    color: white;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid black; /* Set black border for headers */
+}
+
+/* Style table cells */
+td {
+    padding: 10px;
+    border: 1px solid black; /* Set black border for cells */
+}
+
+/* Style the accept and reject buttons */
+.accept-btn, .reject-btn {
+    background-color: crimson;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Style the accept button hover effect */
+.accept-btn:hover {
+    background-color: #a80000; /* Darker shade of crimson */
+}
+
+/* Style the reject button hover effect */
+.reject-btn:hover {
+    background-color: #a80000; /* Darker shade of crimson */
+}
+
+/* Style the link */
+a {
+    color: crimson; /* Set link color to crimson */
+    text-decoration: none;
+}
+
+/* Style the link hover effect */
+a:hover {
+    text-decoration: underline;
+}
